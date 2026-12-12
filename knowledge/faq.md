@@ -14,7 +14,7 @@ Tiếng Anh là ngôn ngữ giảng dạy và đánh giá chính tại VinUni, t
 ## Một tín chỉ tương đương bao nhiêu giờ học?
 Một tín chỉ tương đương 50 giờ học của sinh viên, gồm giờ lên lớp, thảo luận, tự học, trải nghiệm, kiểm tra và thi. Với môn lý thuyết, một tín chỉ khoảng 15 giờ lên lớp. Sinh viên nên dành ít nhất 30 giờ tự học cho mỗi tín chỉ trong học kỳ.
 
-## Một năm học có mấy học kỳ và mỗi học kỳ kéo dài bao nhiêu tuần?
+## Một năm học có mấy học kỳ và mỗi học kỳ có bao nhiêu tuần?
 Một năm học có hai học kỳ chính là học kỳ Thu và học kỳ Xuân. Mỗi học kỳ gồm 15 tuần học, 1 tuần tự học độc lập và 2 tuần thi cuối kỳ. Ngoài ra trường tổ chức học kỳ hè song song với các học kỳ chính.
 
 ## Tuần tự học độc lập Independent Study Week là gì?
@@ -23,8 +23,8 @@ Tuần tự học độc lập là tuần không có lớp học và không có 
 ## Thời gian học tối đa để hoàn thành chương trình là bao lâu?
 Thời gian học tối đa bằng thời gian thiết kế của chương trình cộng thêm 4 học kỳ chính với chương trình bốn năm, hoặc cộng thêm 6 học kỳ chính với chương trình năm đến sáu năm. Chương trình bốn năm có tối thiểu 120 tín chỉ, chương trình sáu năm có tối thiểu 180 tín chỉ. Hiệu trưởng học thuật có thể gia hạn trong trường hợp đặc biệt như ốm đau, thai sản hay nghĩa vụ công dân.
 
-## Mỗi học kỳ phải đăng ký tối thiểu và tối đa bao nhiêu tín chỉ?
-Để là sinh viên chính quy, mỗi học kỳ chính phải đăng ký tối thiểu 12 tín chỉ. Sinh viên học lực tốt thường học từ 14 tín chỉ trở lên, còn sinh viên học lực yếu ở học kỳ trước học từ 10 đến 14 tín chỉ. Từ 18 đến 22 tín chỉ là học vượt tự động do cố vấn học tập xem xét, trên 22 tín chỉ cần Trưởng khoa phê duyệt.
+## Mỗi học kỳ chính được đăng ký ít nhất và nhiều nhất bao nhiêu tín chỉ?
+Để là sinh viên chính quy, mỗi học kỳ chính phải đăng ký tối thiểu 12 tín chỉ. Sinh viên học lực tốt thường học từ 14 tín chỉ trở lên, còn sinh viên học lực yếu ở học kỳ trước học từ 10 đến 14 tín chỉ. Từ 18 đến 22 tín chỉ là học vượt tự động do cố vấn học tập xem xét, trên 22 tín chỉ phải được Trưởng khoa phê duyệt.
 
 ## Khi nào phải làm đơn xin học vượt tín chỉ overload?
 Sinh viên phải làm đơn xin học vượt khi là sinh viên năm nhất học kỳ đầu muốn học hơn 18 tín chỉ, khi không đạt học lực tốt ở học kỳ trước mà muốn học hơn 18 tín chỉ, hoặc khi muốn học hơn 22 tín chỉ trong học kỳ chính. Tổng tín chỉ tính cả môn thể chất, môn học lại và môn không tín chỉ.
@@ -41,7 +41,7 @@ Rút môn là bỏ môn sau khi hết hạn add drop, phải thực hiện trư�
 ## Thang điểm chữ và điểm hệ 4 của VinUni như thế nào?
 VinUni dùng điểm chữ có cộng trừ. A là 4.0, A trừ là 3.7, B cộng là 3.3, B là 3.0, B trừ là 2.7, C cộng là 2.3, C là 2.0, C trừ là 1.7, D cộng là 1.3, D là 1.0, D trừ là 0.7 và F là 0. Điểm đạt từ D trừ trở lên, và sinh viên dưới 40 phần trăm tổng điểm đánh giá sẽ bị điểm F.
 
-## Điểm trung bình học kỳ GPA và điểm tích lũy CGPA được tính thế nào?
+## Cách tính điểm trung bình học kỳ GPA và điểm trung bình tích lũy CGPA?
 Điểm trung bình được tính theo hệ 4, có trọng số theo số tín chỉ, bao gồm cả môn bị trượt. Các điểm CR, NCR, IP, MT, I, S, U, W và Z không tính vào điểm trung bình. Với môn học lại, điểm tích lũy chỉ lấy lần học gần nhất, và kết quả được làm tròn đến hai chữ số thập phân.
 
 ## Học lại môn bị trượt và học cải thiện điểm như thế nào?
@@ -50,13 +50,13 @@ Sinh viên trượt môn bắt buộc phải học lại môn đó hoặc môn t
 ## Xếp loại học lực theo điểm trung bình tích lũy như thế nào?
 Sau mỗi học kỳ chính, sinh viên được xếp loại theo điểm trung bình tích lũy: xuất sắc từ 3.60 đến 4.00, giỏi từ 3.20 đến 3.59, khá từ 2.50 đến 3.19, trung bình từ 2.00 đến 2.49. Dưới 2.0 là không đạt, thuộc nhóm có nguy cơ.
 
-## Khi nào sinh viên bị cảnh báo học vụ academic warning?
+## Khi nào sinh viên bị cảnh báo học vụ hay cảnh cáo học tập academic warning?
 Sinh viên bị cảnh báo học vụ khi điểm tích lũy dưới 1.20 với năm nhất, dưới 1.40 với năm hai, dưới 1.60 với năm ba, dưới 1.80 với năm cuối. Hoặc khi điểm học kỳ dưới 0.80 ở học kỳ đầu và dưới 1.00 ở các học kỳ sau. Hoặc khi số tín chỉ trượt vượt quá một nửa số tín chỉ đăng ký trong học kỳ, hay tổng tín chỉ trượt từ đầu khoá hơn 24.
 
 ## Thử thách học vụ academic probation là gì?
 Sinh viên bị cảnh báo học vụ hai lần liên tiếp sẽ bị đưa vào diện thử thách học vụ. Trong thời gian này, sinh viên phải được cố vấn học tập đồng ý mới được đăng ký môn. Sinh viên ra khỏi diện thử thách khi điểm tích lũy đạt 1.40 với năm hai, 1.60 với năm ba, hoặc 1.80 với năm cuối.
 
-## Khi nào sinh viên bị buộc thôi học dismissal?
+## Khi nào sinh viên bị buộc thôi học hay bị đuổi học dismissal?
 Sinh viên bị buộc thôi học khi vượt quá thời gian học tối đa, hoặc khi bị cảnh báo học vụ tổng cộng ba lần, kể cả không liên tiếp. Một lần thử thách học vụ được tính bằng hai lần cảnh báo. Trưởng khoa đề xuất và Hiệu trưởng học thuật ra quyết định cuối cùng, sinh viên được bảo lưu kết quả đã tích lũy.
 
 ## Điều kiện để vào danh sách Dean's List là gì?
@@ -80,7 +80,7 @@ Mỗi năm học sinh viên chỉ được chuyển chương trình một lần,
 ## Chuyển đổi tín chỉ và miễn học phần như thế nào?
 Tín chỉ học ở trường khác, ví dụ chương trình trao đổi, có thể được công nhận với điểm T và thường không tính vào điểm trung bình. Số tín chỉ chuyển đổi tối đa không quá 50 phần trăm khối lượng tối thiểu của chương trình. Môn được miễn ghi điểm Z; sinh viên đang học nộp đơn trong vòng một tháng sau khi trở lại trường.
 
-## Điều kiện tốt nghiệp ở VinUni là gì?
+## Điều kiện tốt nghiệp ra trường ở VinUni là gì?
 Để tốt nghiệp, sinh viên phải hoàn thành số tín chỉ tối thiểu trong thời gian cho phép, hoàn thành chương trình giáo dục đại cương VinCore và chuẩn tiếng Anh, hoàn thành yêu cầu của ngành, không còn điểm I ở môn bắt buộc, và có điểm trung bình tích lũy từ 2.00 trở lên. Sinh viên cũng không được bị kết án hình sự tính đến lúc xét tốt nghiệp.
 
 ## Xếp loại bằng tốt nghiệp và khi nào bị hạ một bậc?
