@@ -1,12 +1,14 @@
-"""CLI: voice-agent {check, ask, eval, run, submission-check}."""
+"""CLI: voice-agent {check, ask, eval, run, latency, submission-check}."""
 
 from __future__ import annotations
 
 import argparse
+import glob
 import os
 import re
 import subprocess
 import sys
+from pathlib import Path
 
 from .config import PROJECT_ROOT, ConfigError, load_config
 from .evaluation import accuracy, load_cases, run_eval
@@ -129,6 +131,34 @@ def cmd_run(args: argparse.Namespace) -> int:
     return subprocess.call(cmd, env=os.environ.copy())
 
 
+def cmd_latency(args: argparse.Namespace) -> int:
+    from .latency import latency_values, summarize  # import Pipecat chỉ khi cần
+    from .transcript import read_transcript
+
+    # PowerShell không tự mở rộng dấu *, nên tự glob.
+    paths = sorted({p for pattern in args.paths for p in glob.glob(pattern)})
+    if not paths:
+        print(f"✗ Không thấy file transcript nào khớp: {' '.join(args.paths)}")
+        return 1
+
+    def line(label: str, records: list[dict]) -> str:
+        s = summarize(latency_values(records))
+        if not s["n"]:
+            return f"{label}  chưa có dòng latency"
+        v = summarize(latency_values(records, "since_vad_stop"))
+        vad = f"  | từ VAD stop: mean={v['mean']:.2f}s p90={v['p90']:.2f}s" if v["n"] else ""
+        return f"{label}  n={s['n']}  mean={s['mean']:.2f}s  p90={s['p90']:.2f}s{vad}"
+
+    everything: list[dict] = []
+    for path in paths:
+        records = read_transcript(Path(path))
+        everything += records
+        print(line(Path(path).name, records))
+    if len(paths) > 1:
+        print(line("TỔNG", everything))
+    return 0 if latency_values(everything) else 1
+
+
 def has_video_link(text: str) -> bool:
     """Có link file Google Drive không (chỉ kiểm tra dạng link, không kiểm tra quyền xem)."""
     return DRIVE_FILE_LINK.search(text) is not None
@@ -218,6 +248,12 @@ def build_parser() -> argparse.ArgumentParser:
     run.add_argument("--host", default="localhost")
     run.add_argument("--port", type=int, default=7860)
     run.set_defaults(func=cmd_run)
+
+    lat = sub.add_parser("latency", help="Latency TB và p90 từ logs/transcript-*.jsonl")
+    lat.add_argument(
+        "paths", nargs="*", default=[str(PROJECT_ROOT / "logs" / "transcript-*.jsonl")]
+    )
+    lat.set_defaults(func=cmd_latency)
 
     sub.add_parser("submission-check", help="Checklist trước khi nộp bài").set_defaults(
         func=cmd_submission_check
