@@ -34,7 +34,7 @@ Loa ◄── WebRTC ◄──────────────────�
 | STT | Deepgram `nova-2` | `AGENT_LANGUAGE=vi`, streaming | Không dùng OpenAI; Deepgram có tiếng Việt và streaming, TTFB đo được ~0.5s |
 | LLM | `openai/gpt-4.1-mini` qua OpenRouter (`LLM_BASE_URL=https://openrouter.ai/api/v1`) | `LLM_TEMPERATURE=0.3`, `LLM_MAX_TOKENS=300` | Function calling ổn định, tiếng Việt tốt; dùng key OpenRouter, không cần sửa code |
 | TTS | Cartesia (model mặc định của Pipecat), voice `935a9060-373c-49e4-b078-f4ea6326987a` ("Linh - Soft Presence", vi) | language `vi` | Giọng tiếng Việt tự nhiên, TTFB đo được ~0.18s. `TTS_SPEED`/`TTS_INSTRUCTIONS` không áp dụng cho Cartesia trong `services.py` |
-| VAD / turn-taking | Silero VAD + smart-turn analyzer của Pipecat | `VAD_STOP_SECS`, `VAD_CONFIDENCE=0.7`, `ALLOW_INTERRUPTIONS=true` | Giá trị chốt chọn từ thí nghiệm mục 4 |
+| VAD / turn-taking | Silero VAD + smart-turn analyzer của Pipecat | `VAD_STOP_SECS=0.6`, `VAD_CONFIDENCE=0.7`, `ALLOW_INTERRUPTIONS=true` | 0.6s hết cắt lời so với 0.2s mà latency cảm nhận không tăng (mục 4) |
 | Knowledge base | 29 mục, nguồn VU_HT03.EN v8.1 (30/10/2024) | `KB_TOP_K=3`, `KB_MIN_SCORE=0.2` | Retrieval offline 95% (19/20) trên `eval/questions.json`; 5/5 câu ngoài phạm vi trả về rỗng |
 
 ## 3. Grounding và an toàn
@@ -64,12 +64,25 @@ Latency đo tự động bằng `LatencyObserver` (bài nâng cao C) và lệnh 
 
 | # | Thay đổi so với baseline | Latency TB (s) | Số lần bị cắt lời | Đúng / tổng | Nhận xét |
 | --- | --- | ---: | ---: | ---: | --- |
-| 0 | Baseline (`.env.example` + OpenRouter/Deepgram/Cartesia) | TODO | TODO | TODO | TODO |
-| 1 | `VAD_STOP_SECS=0.6` | TODO | TODO | TODO | TODO |
-| 2 | `LLM_MAX_TOKENS=150` | TODO | TODO | TODO | TODO |
-| 3 | `LLM_MODEL=openai/gpt-4.1-nano` | TODO | TODO | TODO | TODO |
+Năm câu hỏi: "Một kỳ được đăng ký nhiều nhất bao nhiêu tín chỉ?", "GPA bao nhiêu thì bị cảnh báo
+học vụ?", "Vắng thi cuối kỳ có được thi bù không?", "Cần những gì để tốt nghiệp?", "Học phí ngành
+y một năm bao nhiêu?" (ngoài phạm vi). Sau #1, các cấu hình giữ `VAD_STOP_SECS=0.6` và đổi thêm
+một biến (tuning tăng dần). Cột cuối "cảm nhận" = `since_vad_stop` TB + `VAD_STOP_SECS`.
 
-Kết luận cấu hình chốt và trade-off: TODO
+| # | Thay đổi so với baseline | Latency TB (s) | Số lần bị cắt lời | Đúng / tổng | Nhận xét |
+| --- | --- | ---: | ---: | ---: | --- |
+| 0 | Baseline (`.env.example` + OpenRouter/Deepgram/Cartesia), phiên `860983dc` | 3.22 (p90 4.39) | 1 | 5/5 | "GPA bao nhiêu thì… cảnh báo" bị tách 2 lượt vì VAD 0.2s quá ngắn; cảm nhận ≈ 3.95s |
+| 1 | `VAD_STOP_SECS=0.6`, phiên `f4e8e73f` | 2.72 (p90 3.74) | 0 | 5/5 | Không bị cắt lời; một lượt bot nói câu đệm trước khi gọi tool (1.12s), bỏ lượt đó TB 3.11s; cảm nhận ≈ 3.69s |
+| 2 | #1 + `LLM_MAX_TOKENS=150`, phiên `25cc484a` | 3.08 (p90 3.62) | 0 | 5/5 | Không câu nào bị cụt: câu trả lời vốn ngắn (persona ≤ 3 câu) và TTS phát từ câu đầu, nên không có lợi ích; cảm nhận ≈ 4.11s |
+| 3 | #1 + `LLM_MODEL=openai/gpt-4.1-nano`, phiên `03490956` | 2.13 (p90 4.04) | 0 | 4/5 | Nhanh hơn chủ yếu vì **bỏ gọi tool** ở 3/5 lượt; lượt 1 bịa "không có số tín chỉ tối thiểu" (tài liệu: 12); cảm nhận ≈ 2.95s |
+
+Kết luận cấu hình chốt và trade-off: chọn **#1** (`VAD_STOP_SECS=0.6`, `gpt-4.1-mini`,
+`LLM_MAX_TOKENS=300`). Tăng VAD từ 0.2 lên 0.6 làm người dùng chờ thêm 0.4s ở cuối câu nhưng hết
+bị cắt lời khi ngập ngừng giữa câu, và latency cảm nhận không tăng (3.95s → 3.69s, chênh lệch nằm
+trong dao động của mạng). `LLM_MAX_TOKENS=150` không đổi gì nên giữ 300 để không cắt câu dài.
+`gpt-4.1-nano` nhanh nhất nhưng vi phạm grounding (bỏ tool, bịa số liệu), không chấp nhận được cho
+domain quy chế. Nút cổ chai còn lại là hai lần gọi LLM qua OpenRouter cho mỗi lượt có tool
+(TTFB mỗi lần ~0.8–1.2s); STT ~0.5s và TTS ~0.18s.
 
 ## 5. Failure policy
 
@@ -97,4 +110,4 @@ Kết luận cấu hình chốt và trade-off: TODO
   voice-agent latency         # mean / p90 từ logs/transcript-*.jsonl
   ```
 
-- **Đo latency:** máy cá nhân, tai nghe có mic, mạng: TODO
+- **Đo latency:** máy cá nhân chạy server tại localhost; thiết bị âm thanh và mạng: TODO
