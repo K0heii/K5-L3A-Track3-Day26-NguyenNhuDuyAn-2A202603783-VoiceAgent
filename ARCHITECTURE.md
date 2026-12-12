@@ -110,4 +110,4 @@ domain quy chế. Nút cổ chai còn lại là hai lần gọi LLM qua OpenRout
   voice-agent latency         # mean / p90 từ logs/transcript-*.jsonl
   ```
 
-- **Đo latency:** máy cá nhân chạy server tại localhost; thiết bị âm thanh và mạng: TODO
+- **Đo latency:** máy cá nhân chạy server tại localhost; nói qua tai nghe có mic; mạng Internet tại nhà (không ghi lại Wi-Fi hay cáp), các provider đều gọi qua Internet nên latency phụ thuộc mạng
