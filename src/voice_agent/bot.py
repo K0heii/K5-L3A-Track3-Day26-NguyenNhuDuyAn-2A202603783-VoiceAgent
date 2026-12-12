@@ -78,8 +78,10 @@ async def run_bot(transport: BaseTransport, runner_args: RunnerArguments, cfg: A
     runner = WorkerRunner(handle_sigint=runner_args.handle_sigint)
     await runner.add_workers(worker)
 
-    @user_aggregator.event_handler("on_user_turn_stopped")
-    async def on_user_turn_stopped(aggregator, strategy, message):
+    # on_user_turn_stopped có content rỗng khi Pipecat đã ghi lượt vào context sớm hơn
+    # (vd: sau khi ngắt lời bot); message_added luôn mang đúng câu STT được đưa cho LLM.
+    @user_aggregator.event_handler("on_user_turn_message_added")
+    async def on_user_turn_message_added(aggregator, message):
         transcript.write("user", message.content)
 
     @assistant_aggregator.event_handler("on_assistant_turn_stopped")
