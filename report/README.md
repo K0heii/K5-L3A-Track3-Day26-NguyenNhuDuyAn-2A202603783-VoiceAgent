@@ -2,9 +2,9 @@
 
 ## Người nộp
 
-- Họ tên và MSSV (hoặc tên nhóm):
-- Lớp (L3A / L3B):
-- Domain đã chọn:
+- Họ tên và MSSV (hoặc tên nhóm): Nguyễn Như Duy An — 2A202603783 (cá nhân)
+- Lớp (L3A / L3B): L3A
+- Domain đã chọn: Quy chế học vụ đại học chính quy VinUni (VU_HT03.EN v8.1, 30/10/2024)
 
 ## Video demo
 
@@ -17,6 +17,5 @@ Link video: <dán link Google Drive vào đây>
 
 | Công cụ | Dùng cho phần nào |
 | --- | --- |
-| | |
-
-Không dùng AI thì ghi "Không sử dụng".
+| Claude Code (Claude Opus) | Lập kế hoạch theo checkpoint; đọc văn bản VU_HT03.EN và soạn bản tóm tắt tiếng Việt cho `knowledge/faq.md`; soạn `eval/questions.json`; sửa lỗi ghi transcript trong `bot.py`; viết bài nâng cao C (`latency.py`, lệnh `voice-agent latency`, `tests/test_latency.py`); soạn khung `ARCHITECTURE.md`, `docs/EVALUATION.md`, báo cáo này; đọc log/transcript để tổng hợp số liệu |
+| (không dùng AI) | Nói thử, đo latency, ghi âm hội thoại, quay video demo: do tôi tự thực hiện; mọi số liệu latency, transcript và kết quả đánh giá lấy từ lần chạy thật trong `logs/` |
