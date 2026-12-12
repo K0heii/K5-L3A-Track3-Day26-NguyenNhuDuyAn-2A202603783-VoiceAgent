@@ -38,13 +38,13 @@ Sinh viên được thêm môn chậm nhất hết ngày làm việc thứ 10 c�
 ## Rút môn học withdrawal và điểm W là gì?
 Rút môn là bỏ môn sau khi hết hạn add drop, phải thực hiện trước khi học quá 30 phần trăm thời lượng môn học. Môn đã rút được ghi điểm W trên bảng điểm và không bị tính vào điểm trung bình. Mỗi sinh viên chỉ được rút tối đa 18 tín chỉ trong toàn bộ chương trình học.
 
-## Thang điểm chữ và điểm hệ 4 của VinUni như thế nào?
+## Thang điểm chữ và cách quy đổi điểm A, B, C sang hệ 4 như thế nào?
 VinUni dùng điểm chữ có cộng trừ. A là 4.0, A trừ là 3.7, B cộng là 3.3, B là 3.0, B trừ là 2.7, C cộng là 2.3, C là 2.0, C trừ là 1.7, D cộng là 1.3, D là 1.0, D trừ là 0.7 và F là 0. Điểm đạt từ D trừ trở lên, và sinh viên dưới 40 phần trăm tổng điểm đánh giá sẽ bị điểm F.
 
 ## Cách tính điểm trung bình học kỳ GPA và điểm trung bình tích lũy CGPA?
 Điểm trung bình được tính theo hệ 4, có trọng số theo số tín chỉ, bao gồm cả môn bị trượt. Các điểm CR, NCR, IP, MT, I, S, U, W và Z không tính vào điểm trung bình. Với môn học lại, điểm tích lũy chỉ lấy lần học gần nhất, và kết quả được làm tròn đến hai chữ số thập phân.
 
-## Học lại môn bị trượt và học cải thiện điểm như thế nào?
+## Học lại khi trượt hay rớt môn và học cải thiện điểm như thế nào?
 Sinh viên trượt môn bắt buộc phải học lại môn đó hoặc môn tương đương, trượt môn tự chọn thì học lại hoặc chọn môn tự chọn khác. Sinh viên không trượt vẫn được học lại để cải thiện điểm, nhưng chỉ được học lại một lần sau lần đầu. Điểm của lần học gần nhất sẽ được tính vào điểm trung bình.
 
 ## Xếp loại học lực theo điểm trung bình tích lũy như thế nào?
@@ -62,7 +62,7 @@ Sinh viên bị buộc thôi học khi vượt quá thời gian học tối đa,
 ## Điều kiện để vào danh sách Dean's List là gì?
 Sinh viên được vào danh sách Dean's List sau học kỳ chính khi điểm trung bình học kỳ từ 3.60 trở lên, tính trên ít nhất 12 tín chỉ có điểm chữ, không trượt môn nào, và không có vi phạm kỷ luật nghiêm trọng. Thành tích này được ghi trên bảng điểm.
 
-## Vắng thi cuối kỳ có được thi bù không?
+## Vắng thi cuối kỳ vì ốm nằm viện có được thi bù hay thi lại không?
 Sinh viên vắng thi cuối kỳ có lý do chính đáng và được Giám đốc chương trình đồng ý thì có thể được thi bù, và điểm thi bù được tính như thi lần đầu. Lý do hợp lệ gồm có hơn hai bài thi trong 24 giờ, hoặc ốm phải nhập viện có xác nhận của bác sĩ, và phải nộp giấy tờ cho phòng Đào tạo trong vòng một tuần. Vé máy bay về sớm hay đi du lịch không phải lý do hợp lệ; vắng thi không có lý do sẽ bị điểm 0.
 
 ## Phúc khảo hay khiếu nại điểm như thế nào?
